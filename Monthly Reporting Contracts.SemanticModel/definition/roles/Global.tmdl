@@ -1,5 +1,0 @@
-role Global
-	modelPermission: read
-
-	annotation PBI_Id = 1c40a9b635984899a515269c614e4477
-

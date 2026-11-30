@@ -1,7 +1,0 @@
-role APAC
-	modelPermission: read
-
-	tablePermission 'DATA from NetDocuments' = [Region] == "APAC" && [Region] == "APAC - SS"
-
-	annotation PBI_Id = ddfd7b458d1b4143b597999c7fcedc29
-
