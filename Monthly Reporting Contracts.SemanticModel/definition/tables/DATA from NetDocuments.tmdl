@@ -1,0 +1,930 @@
+table 'DATA from NetDocuments'
+	lineageTag: f4f11b72-b76f-4956-8a18-450a2e33eb9d
+
+	measure 'Count DocID' = COUNT('DATA from NetDocuments'[DocId (999)])
+		formatString: 0
+		lineageTag: 6b9a15c3-44ed-4fa2-ad4c-a1420e03c96c
+
+		changedProperty = IsHidden
+
+	measure DocID = COUNT('DATA from NetDocuments'[DocId (999)])
+		formatString: 0
+		lineageTag: e7832621-5db1-4fa6-978e-9364852b98c4
+
+		changedProperty = IsHidden
+
+	measure %TotaDocID
+		lineageTag: e2d20fd4-0986-4ebb-a699-141363b262ac
+
+		changedProperty = IsHidden
+
+	measure Measure = COUNT('DATA from NetDocuments'[DocId (999)])
+		formatString: 0
+		lineageTag: 5780823f-daac-47f4-992c-a008971da451
+
+		changedProperty = IsHidden
+
+	measure 'Refresh Date' =
+			
+			"Snapshot: " &
+			FORMAT(
+			    MAX('DATA from NetDocuments'[Date Last Refresh]),
+			    "dd MMM yyyy"
+			)
+		lineageTag: 231717cc-791c-45c9-af78-e592e8342ff8
+
+	column 'Download Month'
+		dataType: string
+		lineageTag: a5355d2f-8685-477c-9ab9-5e56539220d4
+		summarizeBy: none
+		sourceColumn: Download Month
+		sortByColumn: DownloadMonthO
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Source.Name'
+		dataType: string
+		lineageTag: abce8f7e-fd17-47f8-be01-80b86320ba4f
+		summarizeBy: none
+		sourceColumn: Source.Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Name (3)'
+		dataType: string
+		lineageTag: e337a147-82ec-466e-ae10-edc67bcada8a
+		summarizeBy: none
+		sourceColumn: Name (3)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ext (11)'
+		dataType: string
+		lineageTag: 83034c1e-c204-4ba4-8c77-2a0b2f294e6c
+		summarizeBy: none
+		sourceColumn: Ext (11)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Size (66)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b266de7-4ae7-491c-bc97-5a3db4d68dd2
+		summarizeBy: sum
+		sourceColumn: Size (66)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Versions
+		dataType: int64
+		formatString: 0
+		lineageTag: 28f8ea5f-08d0-4741-9e70-9b11be62cc17
+		summarizeBy: sum
+		sourceColumn: Versions
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CreatedBy (6)'
+		dataType: string
+		lineageTag: 8da5a6b3-0e01-4f6c-b540-cc0fbe4c83b7
+		summarizeBy: none
+		sourceColumn: CreatedBy (6)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contract Status CM (1015)'
+		dataType: string
+		lineageTag: 24d3f69d-542d-46b8-b29d-75775fefcd44
+		summarizeBy: none
+		sourceColumn: Contract Status CM (1015)
+		sortByColumn: 'Status Order'
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Expiration-Termination Date CM (1025)'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9f7149fc-87e4-4321-9897-70e5ca4c6728
+		summarizeBy: none
+		sourceColumn: Expiration-Termination Date CM (1025)
+
+		variation Variation
+			isDefault
+			relationship: dfc14f5a-da98-4475-96bc-98abb9a1eacb
+			defaultHierarchy: LocalDateTable_b5caaaec-77c1-4c92-a55a-99dcbdc56362.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Effective Date CM (1024)'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ded27e47-acb6-4d25-8055-a2c122c1abb7
+		summarizeBy: none
+		sourceColumn: Effective Date CM (1024)
+
+		variation Variation
+			isDefault
+			relationship: 4e23a3ef-17dc-4b6f-9012-b620f12773d3
+			defaultHierarchy: LocalDateTable_183e3e6a-b05a-4543-82d9-d680b6ab3973.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Workspace Name CM (1030)'
+		dataType: string
+		lineageTag: 50318862-a237-4b23-8378-a6568bdc13d1
+		summarizeBy: none
+		sourceColumn: Workspace Name CM (1030)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created (5)'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c67b72a2-e5e5-4514-a2fc-a292fab4cbf9
+		summarizeBy: none
+		sourceColumn: Created (5)
+
+		variation Variation
+			isDefault
+			relationship: 6b86809e-f5e7-49c9-a4fa-c569f97d5ae6
+			defaultHierarchy: LocalDateTable_bad1c999-b852-44fc-b9a4-91ffba48ee99.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified (7)'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f2c6459b-1078-4d14-ba0b-5dc6761c65a3
+		summarizeBy: none
+		sourceColumn: Modified (7)
+
+		variation Variation
+			isDefault
+			relationship: f49ca21e-600e-4a22-86c1-1bbf7eab2d4e
+			defaultHierarchy: LocalDateTable_d4d78e61-2cb4-4bee-8258-30ff8b6fda2d.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ModifiedBy (8)'
+		dataType: string
+		lineageTag: 3da4d99a-28b1-40ea-b6d7-b109459cbbab
+		summarizeBy: none
+		sourceColumn: ModifiedBy (8)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DocId (999)'
+		dataType: string
+		lineageTag: 57dd4c39-d5e6-4308-8638-cb4b7dae9133
+		summarizeBy: none
+		sourceColumn: DocId (999)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cabinets
+		dataType: string
+		lineageTag: 74cec346-da83-4f19-8199-bbf0391fbfc0
+		summarizeBy: none
+		sourceColumn: Cabinets
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workspace Name CM Description (11030)'
+		dataType: string
+		lineageTag: 21f313e6-6ca6-4d58-8665-9595eae56307
+		summarizeBy: none
+		sourceColumn: Workspace Name CM Description (11030)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contracting Party CM (1029)'
+		dataType: string
+		lineageTag: 0ee34918-8dde-4030-8a1b-70832c89867e
+		summarizeBy: none
+		sourceColumn: Contracting Party CM (1029)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contracting Party Country CM (1037)'
+		dataType: string
+		lineageTag: 0f4bc1b1-f6ca-4eab-888f-cafc63e97a81
+		summarizeBy: none
+		sourceColumn: Contracting Party Country CM (1037)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contracted Avnet Legal Entity CM (1031)'
+		dataType: string
+		lineageTag: e84e6324-be8e-44a2-b223-e00137e1552d
+		summarizeBy: none
+		sourceColumn: Contracted Avnet Legal Entity CM (1031)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Region CM (1019)'
+		dataType: string
+		lineageTag: d4da0f15-0704-4cc9-a0f2-716288f405bc
+		summarizeBy: none
+		sourceColumn: Region CM (1019)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"DATA from NetDocuments","TableItemName":"Region CM (1019) (groups) 3","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column 'Region CM Description (11019)'
+		dataType: string
+		lineageTag: 80e7076e-dceb-459b-b966-79c6e9cff9f1
+		summarizeBy: none
+		sourceColumn: Region CM Description (11019)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contract Manager CM (1018)'
+		dataType: string
+		lineageTag: 1daa6cc2-9e1a-4c94-9ceb-7db85eeff9a9
+		summarizeBy: none
+		sourceColumn: Contract Manager CM (1018)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contract Type CM (1022)'
+		dataType: string
+		lineageTag: 3799c80e-71e4-4832-8c51-5e3649729160
+		summarizeBy: none
+		sourceColumn: Contract Type CM (1022)
+		sortByColumn: ContractTypeOrderNDA
+
+		changedProperty = IsHidden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"DATA from NetDocuments","TableItemName":"Contract Type CM (1022) (groups)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column 'Customer-Supplier CM (1023)'
+		dataType: string
+		lineageTag: f2613a2a-81ce-4766-9a61-57d33ac76e09
+		summarizeBy: none
+		sourceColumn: Customer-Supplier CM (1023)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Document Type CM (1028)'
+		dataType: string
+		lineageTag: 5acfedfc-3f4f-4e92-9045-d34ae2d2b2da
+		summarizeBy: none
+		sourceColumn: Document Type CM (1028)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Change Date CM (1035)'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a7be61ca-1282-4d80-878a-627ca4ccd8b2
+		summarizeBy: none
+		sourceColumn: Status Change Date CM (1035)
+
+		variation Variation
+			isDefault
+			relationship: 0254650f-e6b9-4755-a6eb-a3d212543409
+			defaultHierarchy: LocalDateTable_41b2ece9-177b-4ab4-b509-7a3b1fc4c6f7.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Workspace Open Date CM (1033)'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 636f5d64-a391-4fa2-8f82-100a81e292e6
+		summarizeBy: none
+		sourceColumn: Workspace Open Date CM (1033)
+
+		variation Variation
+			isDefault
+			relationship: 0b6004bf-0393-4cbe-8b39-dc01bc41c661
+			defaultHierarchy: LocalDateTable_c2cd9890-4077-4b98-aeea-ce2500606cad.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Workspace (1002)'
+		dataType: string
+		lineageTag: 41e0490b-ccb6-4800-ab1b-0f834c1327d4
+		summarizeBy: none
+		sourceColumn: Workspace (1002)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Author - Ik (1016)'
+		dataType: string
+		lineageTag: 7153f419-8b63-4afd-bac9-6edefdef7c43
+		summarizeBy: none
+		sourceColumn: Author - Ik (1016)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Region - SS split'
+		dataType: string
+		lineageTag: dabab821-40ab-44fe-92e4-4eefe5a43dcd
+		summarizeBy: none
+		sourceColumn: Region - SS split
+		sortByColumn: RegionOrder
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedbyGr
+		dataType: string
+		lineageTag: 5545a0fe-f8f7-42da-9aed-9c09dfd76989
+		summarizeBy: none
+		sourceColumn: CreatedbyGr
+		sortByColumn: 'CreatedBy Order'
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CY23
+		dataType: string
+		lineageTag: f87c32e9-79b1-44c7-87a6-8c6b6ceed481
+		summarizeBy: none
+		sourceColumn: CY23
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contract Type GR'
+		dataType: string
+		lineageTag: 413e92f0-3a0f-4cdd-8a72-521f000a5da5
+		summarizeBy: none
+		sourceColumn: Contract Type GR
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: e4808e03-9ed9-4d84-84e9-cc885945b933
+		summarizeBy: none
+		sourceColumn: Region
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DownloadMonthO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f1851fe2-42a3-48f2-b7c7-accb6cd1eb40
+		summarizeBy: none
+		sourceColumn: DownloadMonthO
+
+		variation Variation
+			isDefault
+			relationship: d396e6fe-8623-4b4c-a946-ce87f8e48f84
+			defaultHierarchy: LocalDateTable_e63dbf2a-dd7f-4cfb-bb5e-66b6f8cf3663.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RegionOrder
+		dataType: string
+		lineageTag: 43d0fb83-1d08-4124-957d-b74df0d69354
+		summarizeBy: none
+		sourceColumn: RegionOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CreatedBy Order'
+		dataType: string
+		lineageTag: 20b2d259-da7e-4f12-a7fb-542d1e440551
+		summarizeBy: none
+		sourceColumn: CreatedBy Order
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status Order'
+		dataType: string
+		lineageTag: 200e850c-4179-47ec-b414-4b3cbdf8b2e5
+		summarizeBy: none
+		sourceColumn: Status Order
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DocumentOrder
+		dataType: string
+		lineageTag: 11b96555-9527-4f76-844f-17819fcc8043
+		summarizeBy: none
+		sourceColumn: DocumentOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContractTypeOrderNDA
+		dataType: string
+		lineageTag: b8de37fc-d70a-4281-8b5f-b656b35cebb4
+		summarizeBy: none
+		sourceColumn: ContractTypeOrderNDA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Region CM (1019) (groups) 3' =
+			SWITCH(
+				TRUE,
+				ISBLANK('DATA from NetDocuments'[Region CM (1019)]),
+				"(Blank)",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"{All - Americas; APAC and Japan; EMEA}",
+					"{All - Americas; APAC and Japan; EMEA};APAC and Japan;EMEA",
+					"ALL -- Americas - APAC and Japan - EMEA",
+					"All - Americas; APAC and Japan; EMEA",
+					"All - Americas;APAC and Japan;EMEA"},
+				"ALL - Americas & Japan & APAC & EMEA",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"Americas -- Core Business;APAC and Japan"},
+				"Americas -- Core Business & APAC and Japan",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"Americas -- Core Business;EMEA"},
+				"Americas -- Core Business & EMEA",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"Americas -- Integrated Solutions;Americas -- Core Business"},
+				"Americas -- Integrated Solutions & Core Business",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"Americas -- Farnell"},
+				"Americas -- Newark",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"Americas -- Newark;APAC and Japan -- Farnell;EMEA -- Farnell"},
+				"Americas -- Newark & APAC and Japan -- Farnell & EMEA -- Farnell",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"Americas -- United;Americas -- Velocity",
+					"Americas -- Velocity;Americas -- United"},
+				"Americas -- United & Velocity",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"Americas -- Velocity;APAC and Japan;EMEA"},
+				"Americas -- Velocity & APAC and Japan & EMEA",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"Americas;APAC and Japan"},
+				"Americas & APAC & Japan",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"Americas;APAC and Japan -- China and Hong Kong"},
+				"Americas & APAC and Japan & China & Hong Kong",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"Americas;EMEA",
+					"EMEA;Americas"},
+				"Americas & EMEA",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"Americas -- Integrated Solutions;APAC and Japan -- Integrated and IoT;EMEA -- Integrated Solutions"},
+				"Americas & EMEA -- Integrated Solutions ; APAC & Japan -- Integrated and IoT",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"APAC and Japan;EMEA"},
+				"APAC & Japan & EMEA",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"APAC and Japan -- Japan;APAC and Japan -- Taiwan"},
+				"APAC and Japan --  APAC & Japan & Taiwan",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"APAC and Japan -- China and Hong Kong"},
+				"APAC and Japan -- China & Hong Kong",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"APAC and Japan -- China and Hong Kong;Americas"},
+				"APAC and Japan -- China & Hong Kong & Americas",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"APAC and Japan -- China and Hong Kong;APAC and Japan -- South Asia  Korea and Avnet United",
+					"APAC and Japan -- China and Hong Kong;APAC and Japan -- Taiwan",
+					"APAC and Japan -- Japan;APAC and Japan -- China and Hong Kong;APAC and Japan -- Taiwan",
+					"APAC and Japan -- South Asia  Korea and Avnet United;APAC and Japan -- China and Hong Kong",
+					"APAC and Japan -- Taiwan;APAC and Japan -- China and Hong Kong;APAC and Japan -- Japan"},
+				"APAC and Japan -- China & Hong Kong & Japan & Korea & Avnet United",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"APAC and Japan -- South Asia  Korea and Avnet United"},
+				"APAC and Japan -- South Asia & Korea & Avnet United",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"APAC and Japan -- Velocity;Americas -- Velocity"},
+				"APAC and Japan & Americas  -- Velocity",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"EMEA -- Abacus;EMEA -- EBV"},
+				"EMEA -- Abacus & EBV",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"EMEA -- Abacus;EMEA -- EBV;EMEA -- Silica",
+					"EMEA -- EBV;EMEA -- Silica;EMEA -- Abacus",
+					"EMEA -- Silica;EMEA -- Abacus;EMEA -- EBV"},
+				"EMEA -- Abacus & EBV & Silica",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"EMEA -- Abacus;EMEA -- Silica",
+					"EMEA -- Silica;EMEA -- Abacus"},
+				"EMEA -- Abacus & Silica",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"EMEA -- EBV;APAC and Japan -- China and Hong Kong"},
+				"EMEA -- EBV & APAC & Japan & China & Hong Kong",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"EMEA -- EBV;EMEA -- Tria Technologies"},
+				"EMEA -- EBV & Tria Technologies",
+				'DATA from NetDocuments'[Region CM (1019)] IN {"EMEA -- Farnell",
+					"EMEA;EMEA -- Farnell"},
+				"EMEA -- Farnell",
+				'DATA from NetDocuments'[Region CM (1019)]
+			)
+		lineageTag: c39a96c5-803b-4653-b8ac-452c58ed7d76
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "DATA from NetDocuments"
+				          }
+				        },
+				        "Property": "Region CM (1019)"
+				      }
+				    }
+				  ]
+				}
+
+		changedProperty = IsHidden
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"d","Entity":"DATA from NetDocuments"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"ALL - Americas & Japan & APAC & EMEA","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'{All - Americas; APAC and Japan; EMEA}'"}}],[{"Literal":{"Value":"'{All - Americas; APAC and Japan; EMEA};APAC and Japan;EMEA'"}}],[{"Literal":{"Value":"'ALL -- Americas - APAC and Japan - EMEA'"}}],[{"Literal":{"Value":"'All - Americas; APAC and Japan; EMEA'"}}],[{"Literal":{"Value":"'All - Americas;APAC and Japan;EMEA'"}}]]}}},{"DisplayName":"Americas -- Core Business & APAC and Japan","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'Americas -- Core Business;APAC and Japan'"}}]]}}},{"DisplayName":"Americas -- Core Business & EMEA","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'Americas -- Core Business;EMEA'"}}]]}}},{"DisplayName":"Americas -- Integrated Solutions & Core Business","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'Americas -- Integrated Solutions;Americas -- Core Business'"}}]]}}},{"DisplayName":"Americas -- Newark","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'Americas -- Farnell'"}}]]}}},{"DisplayName":"Americas -- Newark & APAC and Japan -- Farnell & EMEA -- Farnell","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'Americas -- Newark;APAC and Japan -- Farnell;EMEA -- Farnell'"}}]]}}},{"DisplayName":"Americas -- United & Velocity","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'Americas -- United;Americas -- Velocity'"}}],[{"Literal":{"Value":"'Americas -- Velocity;Americas -- United'"}}]]}}},{"DisplayName":"Americas -- Velocity & APAC and Japan & EMEA","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'Americas -- Velocity;APAC and Japan;EMEA'"}}]]}}},{"DisplayName":"Americas & APAC & Japan","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'Americas;APAC and Japan'"}}]]}}},{"DisplayName":"Americas & APAC and Japan & China & Hong Kong","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'Americas;APAC and Japan -- China and Hong Kong'"}}]]}}},{"DisplayName":"Americas & EMEA","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'Americas;EMEA'"}}],[{"Literal":{"Value":"'EMEA;Americas'"}}]]}}},{"DisplayName":"Americas & EMEA -- Integrated Solutions ; APAC & Japan -- Integrated and IoT","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'Americas -- Integrated Solutions;APAC and Japan -- Integrated and IoT;EMEA -- Integrated Solutions'"}}]]}}},{"DisplayName":"APAC & Japan & EMEA","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'APAC and Japan;EMEA'"}}]]}}},{"DisplayName":"APAC and Japan --  APAC & Japan & Taiwan","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'APAC and Japan -- Japan;APAC and Japan -- Taiwan'"}}]]}}},{"DisplayName":"APAC and Japan -- China & Hong Kong","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'APAC and Japan -- China and Hong Kong'"}}]]}}},{"DisplayName":"APAC and Japan -- China & Hong Kong & Americas","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'APAC and Japan -- China and Hong Kong;Americas'"}}]]}}},{"DisplayName":"APAC and Japan -- China & Hong Kong & Japan & Korea & Avnet United","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'APAC and Japan -- China and Hong Kong;APAC and Japan -- South Asia  Korea and Avnet United'"}}],[{"Literal":{"Value":"'APAC and Japan -- China and Hong Kong;APAC and Japan -- Taiwan'"}}],[{"Literal":{"Value":"'APAC and Japan -- Japan;APAC and Japan -- China and Hong Kong;APAC and Japan -- Taiwan'"}}],[{"Literal":{"Value":"'APAC and Japan -- South Asia  Korea and Avnet United;APAC and Japan -- China and Hong Kong'"}}],[{"Literal":{"Value":"'APAC and Japan -- Taiwan;APAC and Japan -- China and Hong Kong;APAC and Japan -- Japan'"}}]]}}},{"DisplayName":"APAC and Japan -- South Asia & Korea & Avnet United","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'APAC and Japan -- South Asia  Korea and Avnet United'"}}]]}}},{"DisplayName":"APAC and Japan & Americas  -- Velocity","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'APAC and Japan -- Velocity;Americas -- Velocity'"}}]]}}},{"DisplayName":"EMEA -- Abacus & EBV","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'EMEA -- Abacus;EMEA -- EBV'"}}]]}}},{"DisplayName":"EMEA -- Abacus & EBV & Silica","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'EMEA -- Abacus;EMEA -- EBV;EMEA -- Silica'"}}],[{"Literal":{"Value":"'EMEA -- EBV;EMEA -- Silica;EMEA -- Abacus'"}}],[{"Literal":{"Value":"'EMEA -- Silica;EMEA -- Abacus;EMEA -- EBV'"}}]]}}},{"DisplayName":"EMEA -- Abacus & Silica","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'EMEA -- Abacus;EMEA -- Silica'"}}],[{"Literal":{"Value":"'EMEA -- Silica;EMEA -- Abacus'"}}]]}}},{"DisplayName":"EMEA -- EBV & APAC & Japan & China & Hong Kong","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'EMEA -- EBV;APAC and Japan -- China and Hong Kong'"}}]]}}},{"DisplayName":"EMEA -- EBV & Tria Technologies","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'EMEA -- EBV;EMEA -- Tria Technologies'"}}]]}}},{"DisplayName":"EMEA -- Farnell","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Region CM (1019)"}}],"Values":[[{"Literal":{"Value":"'EMEA -- Farnell'"}}],[{"Literal":{"Value":"'EMEA;EMEA -- Farnell'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SS Filter'
+		dataType: string
+		lineageTag: 729ed0ff-7cd0-4b0c-8348-b46be1e18224
+		summarizeBy: none
+		sourceColumn: SS Filter
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Certs filter'
+		dataType: string
+		lineageTag: aa9c7f42-7ef3-494e-a509-53a0e3e0c2db
+		summarizeBy: none
+		sourceColumn: Certs filter
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contract Type CM (1022) (groups)' =
+			SWITCH(
+				TRUE,
+				ISBLANK('DATA from NetDocuments'[Contract Type CM (1022)]),
+				"(Blank)",
+				'DATA from NetDocuments'[Contract Type CM (1022)] IN {"C - Master Customer (MCA);C - Customer Owned Iventory (COI)",
+					"C - Master Customer (MCA);C - Product Sales (PSA)",
+					"C - Master Customer (MCA);C - Product Sales (PSA);C - Services (Non-Design and Development)",
+					"C - Master Customer (MCA);C - Services (Non-Design and Development)",
+					"C - Master Customer (MCA);C - Services (Non-Design and Development);C/S - Statement of Work (SOW)",
+					"C - Master Customer (MCA);C - Turnkey/Kitting",
+					"C - Master Customer (MCA);C/S - Non-Cancellable Non-Returnable (NCNR);C - Liability Limiting",
+					"C - Master Customer (MCA);C/S - Statement of Work (SOW)",
+					"C - Master Customer (MCA);C/S - Statement of Work (SOW);C - Customer Owned Iventory (COI)",
+					"C - Master Customer (MCA);S - Master Distributor (MDA)",
+					"S - Buy-Sell;S - Master Distributor (MDA)",
+					"S - Master Distributor (MDA);C - Product Sales (PSA)",
+					"S - Master Distributor (MDA);C - Services (Non-Design and Development)",
+					"S - Master Distributor (MDA);C/S - Certs  Letters  and Other Documents",
+					"S - Master Distributor (MDA);S - Buy-Sell",
+					"S - Master Distributor (MDA);S - Software Distributor",
+					"S - Master Distributor (MDA);S - Third Party Logistics (3PL)"},
+				"Others",
+				'DATA from NetDocuments'[Contract Type CM (1022)]
+			)
+		lineageTag: 058673af-c2f4-4ce1-b8d7-7f22f02dce19
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "DATA from NetDocuments"
+				          }
+				        },
+				        "Property": "Contract Type CM (1022)"
+				      }
+				    }
+				  ]
+				}
+
+		changedProperty = IsHidden
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"d","Entity":"DATA from NetDocuments"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Contract Type CM (1022)"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"Others","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Contract Type CM (1022)"}}],"Values":[[{"Literal":{"Value":"'C - Master Customer (MCA);C - Customer Owned Iventory (COI)'"}}],[{"Literal":{"Value":"'C - Master Customer (MCA);C - Product Sales (PSA)'"}}],[{"Literal":{"Value":"'C - Master Customer (MCA);C - Product Sales (PSA);C - Services (Non-Design and Development)'"}}],[{"Literal":{"Value":"'C - Master Customer (MCA);C - Services (Non-Design and Development)'"}}],[{"Literal":{"Value":"'C - Master Customer (MCA);C - Services (Non-Design and Development);C/S - Statement of Work (SOW)'"}}],[{"Literal":{"Value":"'C - Master Customer (MCA);C - Turnkey/Kitting'"}}],[{"Literal":{"Value":"'C - Master Customer (MCA);C/S - Non-Cancellable Non-Returnable (NCNR);C - Liability Limiting'"}}],[{"Literal":{"Value":"'C - Master Customer (MCA);C/S - Statement of Work (SOW)'"}}],[{"Literal":{"Value":"'C - Master Customer (MCA);C/S - Statement of Work (SOW);C - Customer Owned Iventory (COI)'"}}],[{"Literal":{"Value":"'C - Master Customer (MCA);S - Master Distributor (MDA)'"}}],[{"Literal":{"Value":"'S - Buy-Sell;S - Master Distributor (MDA)'"}}],[{"Literal":{"Value":"'S - Master Distributor (MDA);C - Product Sales (PSA)'"}}],[{"Literal":{"Value":"'S - Master Distributor (MDA);C - Services (Non-Design and Development)'"}}],[{"Literal":{"Value":"'S - Master Distributor (MDA);C/S - Certs  Letters  and Other Documents'"}}],[{"Literal":{"Value":"'S - Master Distributor (MDA);S - Buy-Sell'"}}],[{"Literal":{"Value":"'S - Master Distributor (MDA);S - Software Distributor'"}}],[{"Literal":{"Value":"'S - Master Distributor (MDA);S - Third Party Logistics (3PL)'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created Date' = FORMAT('DATA from NetDocuments'[Created (5)].[Date], "YYYY-MM")
+		lineageTag: 1f521ee0-108c-441c-bb1c-a33d3107c803
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Effective Date' = FORMAT('DATA from NetDocuments'[Effective Date CM (1024)].[Date], "YYYY-MM")
+		lineageTag: 005aaf23-4721-4270-9212-f42b9a59f156
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Expiration Date' = FORMAT('DATA from NetDocuments'[Expiration-Termination Date CM (1025)].[Date], "YYYY-MM")
+		lineageTag: 551198aa-36aa-4e72-bfe0-a17e5dd0b6db
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contracting Party CM Description (11029)'
+		dataType: string
+		lineageTag: 73cb5674-30c4-492c-961e-e018044b101b
+		summarizeBy: none
+		sourceColumn: Contracting Party CM Description (11029)
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 2026ytd
+		dataType: string
+		lineageTag: a1067c7b-1003-46e5-8675-107cf7eba131
+		summarizeBy: none
+		sourceColumn: 2026ytd
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Custom
+		dataType: string
+		lineageTag: 68679582-3225-40f9-a163-4c2447d30e97
+		summarizeBy: none
+		sourceColumn: Custom
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Split
+		dataType: string
+		lineageTag: 13235041-da63-44b1-b38a-fa93fb069fea
+		summarizeBy: none
+		sourceColumn: Split
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Quarter' =
+			
+			VAR QuarterNumber =
+			    INT(MOD(MONTH([Created (5)]) - 7, 12) / 3) + 1
+			RETURN
+			    "Q" & QuarterNumber
+		lineageTag: d03e1e55-8326-47f4-893c-f44794623545
+		summarizeBy: none
+		sortByColumn: 'Fiscal Quarter Sort'
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Year Quarter' = ```
+			
+			VAR FiscalYear =
+			    YEAR([Created (5)])
+			        + IF(MONTH([Created (5)]) >= 7, 1, 0)
+			VAR FiscalQuarter =
+			    INT(MOD(MONTH([Created (5)]) - 7, 12) / 3) + 1
+			RETURN
+			    "FY" & RIGHT(FiscalYear, 2)
+			
+			```
+		lineageTag: c8f108b8-485e-4f4f-af58-65fdf35ccdd1
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Quarter Sort' =
+			
+			INT(MOD(MONTH([Created (5)]) - 7, 12) / 3) + 1
+		formatString: 0
+		lineageTag: acf87183-39ee-41f9-a440-2c644a5664dd
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Last Refresh'
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 86e54cd0-cd3a-438b-b32f-593f0713ea6a
+		summarizeBy: none
+		sourceColumn: Date Last Refresh
+
+		variation Variation
+			isDefault
+			relationship: 5d900b5c-d76f-45c8-ac47-aa64a87ee67c
+			defaultHierarchy: LocalDateTable_12b0185b-65cd-4854-a97a-fa56a75784c5.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Through Date'
+		dataType: string
+		lineageTag: 4558264f-f5c6-4762-95d2-be1ff989a344
+		summarizeBy: none
+		sourceColumn: Through Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CreatedBy Agnieszka and Filip'
+		dataType: string
+		lineageTag: c2a51d93-5d07-4cba-b9de-3351f02fa62f
+		summarizeBy: none
+		sourceColumn: CreatedBy Agnieszka and Filip
+
+		annotation SummarizationSetBy = Automatic
+
+	column '3001.7 Filter'
+		dataType: string
+		lineageTag: 159f9382-4700-42d0-b8cc-4479ffcae3c1
+		summarizeBy: none
+		sourceColumn: 3001.7 Filter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DATA from NetDocuments' = m
+		mode: import
+		source = ```
+				let
+				    Source = SharePoint.Files("https://avtinceur.sharepoint.com/sites/GlobalLegalSupportTeam", [ApiVersion = 15]),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Filtered Rows" = Table.SelectRows(#"Filtered Hidden Files1", each Text.Contains([Folder Path], "Power BI Server Data")),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Rows", "Transform File", each #"Transform File"([Content])),
+				    #"Filtered Rows2" = Table.SelectRows(#"Invoke Custom Function1", each Text.Contains([Name], "2026")),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Filtered Rows2", {"Name", "Source.Name"}),
+				    #"Expanded Transform File1" = Table.ExpandTableColumn(#"Renamed Columns1", "Transform File", {"Name (3)", "Ext (11)", "Size (66)", "Versions", "CreatedBy (6)", "Contract Status CM (1015)", "Expiration-Termination Date CM (1025)", "Effective Date CM (1024)", "Workspace Name CM (1030)", "Created (5)", "Modified (7)", "ModifiedBy (8)", "To (17)", "DocId (999)", "Cabinets", "From (19)", "CC (18)", "Workspace Name CM Description (11030)", "Contracting Party CM (1029)", "Contracting Party CM Description (11029)", "Additional Parties and Countries CM (1021)", "Additional Parties and Countries CM Description (11021)", "Contracting Party Country CM (1037)", "Contracting Party Country CM Description (11037)", "Contracted Avnet Legal Entity CM (1031)", "Contracted Avnet Legal Entity CM Description (11031)", "Region CM (1019)", "Region CM Description (11019)", "Contract Manager CM (1018)", "Contract Manager CM Description (11018)", "Contract Type CM (1022)", "Contract Type CM Description (11022)", "Customer-Supplier CM (1023)", "Customer-Supplier CM Description (11023)", "Document Type CM (1028)", "Document Type CM Description (11028)", "Contract Status CM Description (11015)", "Comments CM (1034)", "Status Change Date CM (1035)", "Workspace Open Date CM (1033)", "Functional Area (1001)", "Functional Area Description (11001)", "Workspace (1002)", "Workspace Description (11002)", "Document Type LD (1003)", "Document Type LD Description (11003)", "Comments LD (1004)", "Country LD (1006)", "Country LD Description (11006)", "Legacy DocID (1013)", "Functional Area - Ik (1005)", "Functional Area - Ik Description (11005)", "Workspace - Ik (1007)", "Workspace - Ik Description (11007)", "Document Type - Ik (1009)", "Document Type - Ik Description (11009)", "Region - Business Unit - Ik (1010)", "Region - Business Unit - Ik Description (11010)", "Comments - Ik (1011)", "Author - Ik (1016)", "Author - Ik Description (11016)"}, {"Name (3)", "Ext (11)", "Size (66)", "Versions", "CreatedBy (6)", "Contract Status CM (1015)", "Expiration-Termination Date CM (1025)", "Effective Date CM (1024)", "Workspace Name CM (1030)", "Created (5)", "Modified (7)", "ModifiedBy (8)", "To (17)", "DocId (999)", "Cabinets", "From (19)", "CC (18)", "Workspace Name CM Description (11030)", "Contracting Party CM (1029)", "Contracting Party CM Description (11029)", "Additional Parties and Countries CM (1021)", "Additional Parties and Countries CM Description (11021)", "Contracting Party Country CM (1037)", "Contracting Party Country CM Description (11037)", "Contracted Avnet Legal Entity CM (1031)", "Contracted Avnet Legal Entity CM Description (11031)", "Region CM (1019)", "Region CM Description (11019)", "Contract Manager CM (1018)", "Contract Manager CM Description (11018)", "Contract Type CM (1022)", "Contract Type CM Description (11022)", "Customer-Supplier CM (1023)", "Customer-Supplier CM Description (11023)", "Document Type CM (1028)", "Document Type CM Description (11028)", "Contract Status CM Description (11015)", "Comments CM (1034)", "Status Change Date CM (1035)", "Workspace Open Date CM (1033)", "Functional Area (1001)", "Functional Area Description (11001)", "Workspace (1002)", "Workspace Description (11002)", "Document Type LD (1003)", "Document Type LD Description (11003)", "Comments LD (1004)", "Country LD (1006)", "Country LD Description (11006)", "Legacy DocID (1013)", "Functional Area - Ik (1005)", "Functional Area - Ik Description (11005)", "Workspace - Ik (1007)", "Workspace - Ik Description (11007)", "Document Type - Ik (1009)", "Document Type - Ik Description (11009)", "Region - Business Unit - Ik (1010)", "Region - Business Unit - Ik Description (11010)", "Comments - Ik (1011)", "Author - Ik (1016)", "Author - Ik Description (11016)"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Transform File1",{"Content", "Extension", "Date accessed", "Date modified", "Attributes", "Folder Path"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"Source.Name", type text}, {"Name (3)", type text}, {"Ext (11)", type text}, {"Size (66)", Int64.Type}, {"Versions", Int64.Type}, {"CreatedBy (6)", type text}, {"Contract Status CM (1015)", type text}, {"Expiration-Termination Date CM (1025)", type date}, {"Effective Date CM (1024)", type date}, {"Workspace Name CM (1030)", type text}, {"Created (5)", type datetime}, {"Modified (7)", type datetime}, {"ModifiedBy (8)", type text}, {"To (17)", type any}, {"DocId (999)", type text}, {"Cabinets", type text}, {"From (19)", type any}, {"CC (18)", type any}, {"Workspace Name CM Description (11030)", type text}, {"Contracting Party CM (1029)", type text}, {"Contracting Party CM Description (11029)", type text}, {"Additional Parties and Countries CM (1021)", type text}, {"Additional Parties and Countries CM Description (11021)", type text}, {"Contracting Party Country CM (1037)", type text}, {"Contracting Party Country CM Description (11037)", type any}, {"Contracted Avnet Legal Entity CM (1031)", type text}, {"Contracted Avnet Legal Entity CM Description (11031)", type text}, {"Region CM (1019)", type text}, {"Region CM Description (11019)", type text}, {"Contract Manager CM (1018)", type text}, {"Contract Manager CM Description (11018)", type any}, {"Contract Type CM (1022)", type text}, {"Contract Type CM Description (11022)", type text}, {"Customer-Supplier CM (1023)", type text}, {"Customer-Supplier CM Description (11023)", type any}, {"Document Type CM (1028)", type text}, {"Document Type CM Description (11028)", type any}, {"Contract Status CM Description (11015)", type any}, {"Comments CM (1034)", type text}, {"Status Change Date CM (1035)", type date}, {"Workspace Open Date CM (1033)", type date}, {"Functional Area (1001)", type any}, {"Functional Area Description (11001)", type any}, {"Workspace (1002)", type any}, {"Workspace Description (11002)", type any}, {"Document Type LD (1003)", type any}, {"Document Type LD Description (11003)", type any}, {"Comments LD (1004)", type any}, {"Country LD (1006)", type any}, {"Country LD Description (11006)", type any}, {"Legacy DocID (1013)", type any}, {"Functional Area - Ik (1005)", type any}, {"Functional Area - Ik Description (11005)", type any}, {"Workspace - Ik (1007)", type any}, {"Workspace - Ik Description (11007)", type any}, {"Document Type - Ik (1009)", type any}, {"Document Type - Ik Description (11009)", type any}, {"Region - Business Unit - Ik (1010)", type any}, {"Region - Business Unit - Ik Description (11010)", type any}, {"Comments - Ik (1011)", type any}, {"Author - Ik (1016)", type any}, {"Author - Ik Description (11016)", type any}}),
+				    #"Inserted Text Before Delimiter" = Table.AddColumn(#"Changed Type", "Download Month", each Text.BeforeDelimiter([Source.Name], " ", 1), type text),
+				    #"Filtered Rows1" = Table.SelectRows(#"Inserted Text Before Delimiter", each true),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Filtered Rows1",{"Download Month", "Source.Name", "Name (3)", "Ext (11)", "Size (66)", "Versions", "CreatedBy (6)", "Contract Status CM (1015)", "Expiration-Termination Date CM (1025)", "Effective Date CM (1024)", "Workspace Name CM (1030)", "Created (5)", "Modified (7)", "ModifiedBy (8)", "To (17)", "DocId (999)", "Cabinets", "From (19)", "CC (18)", "Workspace Name CM Description (11030)", "Contracting Party CM (1029)", "Contracting Party CM Description (11029)", "Additional Parties and Countries CM (1021)", "Additional Parties and Countries CM Description (11021)", "Contracting Party Country CM (1037)", "Contracting Party Country CM Description (11037)", "Contracted Avnet Legal Entity CM (1031)", "Contracted Avnet Legal Entity CM Description (11031)", "Region CM (1019)", "Region CM Description (11019)", "Contract Manager CM (1018)", "Contract Manager CM Description (11018)", "Contract Type CM (1022)", "Contract Type CM Description (11022)", "Customer-Supplier CM (1023)", "Customer-Supplier CM Description (11023)", "Document Type CM (1028)", "Document Type CM Description (11028)", "Contract Status CM Description (11015)", "Comments CM (1034)", "Status Change Date CM (1035)", "Workspace Open Date CM (1033)", "Functional Area (1001)", "Functional Area Description (11001)", "Workspace (1002)", "Workspace Description (11002)", "Document Type LD (1003)", "Document Type LD Description (11003)", "Comments LD (1004)", "Country LD (1006)", "Country LD Description (11006)", "Legacy DocID (1013)", "Functional Area - Ik (1005)", "Functional Area - Ik Description (11005)", "Workspace - Ik (1007)", "Workspace - Ik Description (11007)", "Document Type - Ik (1009)", "Document Type - Ik Description (11009)", "Region - Business Unit - Ik (1010)", "Region - Business Unit - Ik Description (11010)", "Comments - Ik (1011)", "Author - Ik (1016)", "Author - Ik Description (11016)"}),
+				    #"Inserted Text Between Delimiters" = Table.AddColumn(#"Reordered Columns", "Region", each Text.BetweenDelimiters([Source.Name], " ", ".", 2, 0), type text),
+				    #"CreatedBy Group" = Table.AddColumn(#"Inserted Text Between Delimiters", "CreatedbyGr", each if [#"CreatedBy (6)"] = "Mariia Redchyts" or [#"CreatedBy (6)"] = "Marta Ganobis-Bednarska" or [#"CreatedBy (6)"]  = "Iryna Voznyuk"  or [#"CreatedBy (6)"] = "Viktoriia Bezdieniezhnykh" or [#"CreatedBy (6)"] = "Edyta Oleszczuk-Romanska" then "CCOE Poland" else "Other CM's"),
+				    #"Added Custom" = Table.AddColumn(#"CreatedBy Group", "CreatedBy Order", each if [CreatedbyGr] = "Other CM's" then "1" else "2"),
+				    #"Reordered Columns1" = Table.ReorderColumns(#"Added Custom",{"CreatedbyGr", "Region", "Download Month", "Source.Name", "Name (3)", "Ext (11)", "Size (66)", "Versions", "CreatedBy (6)", "Contract Status CM (1015)", "Expiration-Termination Date CM (1025)", "Effective Date CM (1024)", "Workspace Name CM (1030)", "Created (5)", "Modified (7)", "ModifiedBy (8)", "To (17)", "DocId (999)", "Cabinets", "From (19)", "CC (18)", "Workspace Name CM Description (11030)", "Contracting Party CM (1029)", "Contracting Party CM Description (11029)", "Additional Parties and Countries CM (1021)", "Additional Parties and Countries CM Description (11021)", "Contracting Party Country CM (1037)", "Contracting Party Country CM Description (11037)", "Contracted Avnet Legal Entity CM (1031)", "Contracted Avnet Legal Entity CM Description (11031)", "Region CM (1019)", "Region CM Description (11019)", "Contract Manager CM (1018)", "Contract Manager CM Description (11018)", "Contract Type CM (1022)", "Contract Type CM Description (11022)", "Customer-Supplier CM (1023)", "Customer-Supplier CM Description (11023)", "Document Type CM (1028)", "Document Type CM Description (11028)", "Contract Status CM Description (11015)", "Comments CM (1034)", "Status Change Date CM (1035)", "Workspace Open Date CM (1033)", "Functional Area (1001)", "Functional Area Description (11001)", "Workspace (1002)", "Workspace Description (11002)", "Document Type LD (1003)", "Document Type LD Description (11003)", "Comments LD (1004)", "Country LD (1006)", "Country LD Description (11006)", "Legacy DocID (1013)", "Functional Area - Ik (1005)", "Functional Area - Ik Description (11005)", "Workspace - Ik (1007)", "Workspace - Ik Description (11007)", "Document Type - Ik (1009)", "Document Type - Ik Description (11009)", "Region - Business Unit - Ik (1010)", "Region - Business Unit - Ik Description (11010)", "Comments - Ik (1011)", "Author - Ik (1016)", "Author - Ik Description (11016)"}),
+				    #"Region Name" = Table.AddColumn(#"Reordered Columns1", "Region 1", each if [Region] = "Multiregion" or [Region] = "Multi regional" or [Region] = "MULTI" then "MULTI" 
+				    else if [Region] = "APAC & Japan" or [Region] = "APAC" then "APAC" 
+				    else if [Region] = "Americas" or [Region] = "Americas AMD" or [Region] = "AMER AMD" or [Region] = "AMER Contracts" or [Region] = "Americas Contracts" then "AMER" 
+				    else if [Region] = "EMEA" or [Region] = "EMEA AMD" or [Region] = "EMEA Contracts" then "EMEA" else "null"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Region Name",{{"Region", "Region #"}, {"Region 1", "Region"}}),
+				    #"Region + SS" = Table.AddColumn(#"Renamed Columns", "Region Gr", each if [Region] = "MULTI" or [Region] = "EMEA" or [Region] = "APAC" or [Region] = "AMER" then "Region" else "Region SS"),
+				    #"7 & 3001 conditions" = Table.AddColumn(#"Region + SS", "Region SS", each if [#"Workspace Name CM (1030)"] = "7" and [#"Contracting Party CM (1029)"]  = "3001" then [Region] & " - SS" else [Region]),
+				    #"Reordered Columns2" = Table.ReorderColumns(#"7 & 3001 conditions",{"Region SS", "CreatedbyGr", "Region", "Download Month", "Source.Name", "Name (3)", "Ext (11)", "Size (66)", "Versions", "CreatedBy (6)", "Contract Status CM (1015)", "Expiration-Termination Date CM (1025)", "Effective Date CM (1024)", "Workspace Name CM (1030)", "Created (5)", "Modified (7)", "ModifiedBy (8)", "To (17)", "DocId (999)", "Cabinets", "From (19)", "CC (18)", "Workspace Name CM Description (11030)", "Contracting Party CM (1029)", "Contracting Party CM Description (11029)", "Additional Parties and Countries CM (1021)", "Additional Parties and Countries CM Description (11021)", "Contracting Party Country CM (1037)", "Contracting Party Country CM Description (11037)", "Contracted Avnet Legal Entity CM (1031)", "Contracted Avnet Legal Entity CM Description (11031)", "Region CM (1019)", "Region CM Description (11019)", "Contract Manager CM (1018)", "Contract Manager CM Description (11018)", "Contract Type CM (1022)", "Contract Type CM Description (11022)", "Customer-Supplier CM (1023)", "Customer-Supplier CM Description (11023)", "Document Type CM (1028)", "Document Type CM Description (11028)", "Contract Status CM Description (11015)", "Comments CM (1034)", "Status Change Date CM (1035)", "Workspace Open Date CM (1033)", "Functional Area (1001)", "Functional Area Description (11001)", "Workspace (1002)", "Workspace Description (11002)", "Document Type LD (1003)", "Document Type LD Description (11003)", "Comments LD (1004)", "Country LD (1006)", "Country LD Description (11006)", "Legacy DocID (1013)", "Functional Area - Ik (1005)", "Functional Area - Ik Description (11005)", "Workspace - Ik (1007)", "Workspace - Ik Description (11007)", "Document Type - Ik (1009)", "Document Type - Ik Description (11009)", "Region - Business Unit - Ik (1010)", "Region - Business Unit - Ik Description (11010)", "Comments - Ik (1011)", "Author - Ik (1016)", "Author - Ik Description (11016)"}),
+				    #"Contractors Groups" = Table.AddColumn(#"Reordered Columns2", "CY23", each if [#"CreatedBy (6)"] = "Angela Chen" or 
+				       [#"CreatedBy (6)"] = "Cindy Ackermans" or 
+				       [#"CreatedBy (6)"] = "Eric Zhao" or 
+				       [#"CreatedBy (6)"] = "Jerusha Black" or 
+				       [#"CreatedBy (6)"] = "Marie Finas" or 
+				       [#"CreatedBy (6)"] = "Olivier Populaire" or 
+				       [#"CreatedBy (6)"] = "Tracy Ouellette" or 
+				       [#"CreatedBy (6)"] = "Xiaoming Guan" or 
+				       [#"CreatedBy (6)"] = "Yuchin Yeh" or 
+				       [#"CreatedBy (6)"] = "Yuko Funada" or 
+				       [#"CreatedBy (6)"] = "Nicole Gajdamowicz" then "Group1" 
+				    else if [#"CreatedBy (6)"] = "Iryna Voznyuk" or 
+				            [#"CreatedBy (6)"] = "Viktoriia Bezdieniezhnykh" or 
+				            [#"CreatedBy (6)"] = "Marta Ganobis-Bednarska" or 
+				            [#"CreatedBy (6)"] = "Mariia Redchyts" or 
+				            [#"CreatedBy (6)"] = "Edyta Oleszczuk-Romanska" then "Group2" 
+				    else "Group3"),
+				    #"NDA filter" = Table.AddColumn(#"Contractors Groups", "Contract Type GR", each if [#"Contract Type CM (1022)"] = "C/S - Non Disclosure (NDA)" then "NDA" else "Non - NDA"),
+				    #"Renamed Columns2" = Table.RenameColumns(#"NDA filter",{{"Region", "Region1"}, {"Region SS", "Region"}}),
+				    #"Reordered Columns3" = Table.ReorderColumns(#"Renamed Columns2",{"Region Gr", "Region", "Region #", "CreatedbyGr", "Region1", "Download Month", "Source.Name", "Name (3)", "Ext (11)", "Size (66)", "Versions", "CreatedBy (6)", "Contract Status CM (1015)", "Expiration-Termination Date CM (1025)", "Effective Date CM (1024)", "Workspace Name CM (1030)", "Created (5)", "Modified (7)", "ModifiedBy (8)", "To (17)", "DocId (999)", "Cabinets", "From (19)", "CC (18)", "Workspace Name CM Description (11030)", "Contracting Party CM (1029)", "Contracting Party CM Description (11029)", "Additional Parties and Countries CM (1021)", "Additional Parties and Countries CM Description (11021)", "Contracting Party Country CM (1037)", "Contracting Party Country CM Description (11037)", "Contracted Avnet Legal Entity CM (1031)", "Contracted Avnet Legal Entity CM Description (11031)", "Region CM (1019)", "Region CM Description (11019)", "Contract Manager CM (1018)", "Contract Manager CM Description (11018)", "Contract Type CM (1022)", "Contract Type CM Description (11022)", "Customer-Supplier CM (1023)", "Customer-Supplier CM Description (11023)", "Document Type CM (1028)", "Document Type CM Description (11028)", "Contract Status CM Description (11015)", "Comments CM (1034)", "Status Change Date CM (1035)", "Workspace Open Date CM (1033)", "Functional Area (1001)", "Functional Area Description (11001)", "Workspace (1002)", "Workspace Description (11002)", "Document Type LD (1003)", "Document Type LD Description (11003)", "Comments LD (1004)", "Country LD (1006)", "Country LD Description (11006)", "Legacy DocID (1013)", "Functional Area - Ik (1005)", "Functional Area - Ik Description (11005)", "Workspace - Ik (1007)", "Workspace - Ik Description (11007)", "Document Type - Ik (1009)", "Document Type - Ik Description (11009)", "Region - Business Unit - Ik (1010)", "Region - Business Unit - Ik Description (11010)", "Comments - Ik (1011)", "Author - Ik (1016)", "Author - Ik Description (11016)", "CY23", "Contract Type GR"}),
+				    #"Month Order" = Table.AddColumn(#"Reordered Columns3", "DownloadMonthO", each Date.FromText("01 " & [Download Month])),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Month Order",{{"DownloadMonthO", type date}}),
+				    #"Region Order" = Table.AddColumn(#"Changed Type1", "RegionOrder", each if Text.Trim(Text.Lower([Region])) = "multi - ss" then 1
+				else if Text.Trim(Text.Lower([Region])) = "emea - ss" then 2
+				else if Text.Trim(Text.Lower([Region])) = "apac - ss" then 3
+				else if Text.Trim(Text.Lower([Region])) = "amer - ss" then 4
+				else if Text.Trim(Text.Lower([Region])) = "multi" then 5
+				else if Text.Trim(Text.Lower([Region])) = "emea" then 6
+				else if Text.Trim(Text.Lower([Region])) = "apac" then 7
+				else if Text.Trim(Text.Lower([Region])) = "amer" then 8
+				else 9),
+				    #"Replaced Value" = Table.ReplaceValue(#"Region Order",null,"0",Replacer.ReplaceValue,{"Contract Type CM (1022)"}),
+				    #"Certs Filter" = Table.AddColumn(#"Replaced Value", "Certs filter", each if not Text.Contains([#"Contract Type CM (1022)"], "Certs") then "Exclude Certs" else if [#"Contract Type CM (1022)"] = "0" then "CT empty" else "Certs"),
+				    StatusOrder = Table.AddColumn(#"Certs Filter", "Status Order", each if [#"Contract Status CM (1015)"] = "Executed" then 1 else if [#"Contract Status CM (1015)"] = "Abandoned" then 2 else if [#"Contract Status CM (1015)"] = "Draft" then 3 else if [#"Contract Status CM (1015)"] = "Expired" then 4 else 5),
+				    #"Removed Columns1" = Table.RemoveColumns(StatusOrder,{"Author - Ik Description (11016)", "Additional Parties and Countries CM Description (11021)", "Contract Manager CM Description (11018)", "Contract Status CM Description (11015)", "Contract Type CM Description (11022)", "Contracted Avnet Legal Entity CM Description (11031)", "Contracting Party Country CM Description (11037)", "Country LD Description (11006)", "Customer-Supplier CM Description (11023)", "To (17)", "From (19)", "CC (18)", "Additional Parties and Countries CM (1021)", "Document Type CM Description (11028)", "Comments CM (1034)", "Region Gr", "Functional Area (1001)", "Functional Area Description (11001)", "Workspace Description (11002)", "Document Type - Ik Description (11009)", "Document Type LD Description (11003)", "Comments LD (1004)", "Legacy DocID (1013)", "Functional Area - Ik (1005)", "Functional Area - Ik Description (11005)", "Workspace - Ik Description (11007)", "Region - Business Unit - Ik Description (11010)", "Comments - Ik (1011)", "Document Type LD (1003)", "Country LD (1006)", "Workspace - Ik (1007)", "Document Type - Ik (1009)", "Region - Business Unit - Ik (1010)", "Region #"}),
+				    #"Filip and Agnieszka" = Table.AddColumn( #"Removed Columns1",  "CreatedBy Agnieszka and Filip",  each if List.Contains({"Agnieszka Nadolnik", "Filip Piasny"}, [#"CreatedBy (6)"]) then "Agnieszka and Filip" else "Others"),
+				    StatusNonNdaOrder = Table.AddColumn(#"Filip and Agnieszka", "DocumentOrder", each if [#"Contract Status CM (1015)"] = "Expired" then "1" else if [#"Contract Status CM (1015)"] = "Abandoned" then "2" else if [#"Contract Status CM (1015)"] = "Terminated" then "3" else if  [#"Contract Status CM (1015)"] = "Executed" then "4" else if  [#"Contract Status CM (1015)"] = "Draft" then "5" else "6"),
+				    #"3001.7 filter" = Table.AddColumn(
+				    StatusNonNdaOrder,
+				    "3001.7 Filter",
+				    each
+				        if [#"Contracting Party CM (1029)"] = "3001"
+				           and [#"Workspace Name CM (1030)"] <> "7"
+				        then "Exclude Other 3001 Workspaces"
+				        else "Keep 3001.7 + Other Contracting Parties"
+				),
+				    #"Region+SS filter" = Table.AddColumn(#"3001.7 filter", "Region SS", each if  List.Contains({"MULTI" , "AMER", "EMEA", "APAC"} , [Region]) then "Region" else "Region SS"),
+				    ContractTypeOrderNDA = Table.AddColumn(#"Region+SS filter", "ContractTypeOrderNDA", each if [#"Contract Type CM (1022)"] = "C/S - Non Disclosure (NDA)" then "1" else "2"),
+				    #"Changed Type2" = Table.TransformColumnTypes(ContractTypeOrderNDA,{{"Created (5)", type datetime}}),
+				    #"Added Custom1" = Table.AddColumn(#"Changed Type2", "2026ytd", each if Date.Year([#"Created (5)"]) = 2026
+				then "2026 (YTD)"
+				else Text.From(Date.Year([#"Created (5)"]))),
+				    #"Added Conditional Column" = Table.AddColumn(#"Added Custom1", "Custom", each if Text.Contains([CreatedbyGr], "CCOE") then 1 else if Text.Contains([CreatedbyGr], "Other") then 2 else null),
+				    #"Added Custom2" = Table.AddColumn(#"Added Conditional Column", "Split", each [#"Document Type CM (1028)"] & " - " & [#"Contract Type CM (1022)"]),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Added Custom2",{{"Region SS", "SS Filter"}, {"Region", "Region - SS split"}, {"Region1", "Region"}, {"Date created", "Date Last Refresh"}}),
+				    #"Through Date" = Table.AddColumn(#"Renamed Columns3", "Through Date", each if Text.Contains([Download Month], "Jan") then "Through Jan 31" else if Text.Contains([Download Month], "Feb") then "Through Feb 28" else if Text.Contains([Download Month], "Mar") then "Through Mar 31" else if Text.Contains([Download Month], "Apr") then "Through Apr 30" else if Text.Contains([Download Month], "May") then "Through May 31" else if Text.Contains([Download Month], "Jun") then "Through Jun 30" else if Text.Contains([Download Month], "Jul") then "Through Jul 31" else if Text.Contains([Download Month], "Aug") then "Through Aug 31" else if Text.Contains([Download Month], "Sep") then "Through Sep 30" else if Text.Contains([Download Month], "Oct") then "Through Oct 31" else if Text.Contains([Download Month], "Nov") then "Through Nov 30" else if Text.Contains([Download Month], "Dec") then "Through Dec 31" else null)
+				in
+				    #"Through Date"
+				```
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

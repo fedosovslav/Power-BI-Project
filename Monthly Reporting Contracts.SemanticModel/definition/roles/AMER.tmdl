@@ -1,0 +1,7 @@
+role AMER
+	modelPermission: read
+
+	tablePermission 'DATA from NetDocuments' = [Region] == "AMER" && [Region] == "AMER - SS"
+
+	annotation PBI_Id = 08c98ec7e6c64513870c858c376c213d
+

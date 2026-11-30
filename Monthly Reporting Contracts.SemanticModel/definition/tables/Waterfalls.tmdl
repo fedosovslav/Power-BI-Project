@@ -1,0 +1,68 @@
+table Waterfalls
+	lineageTag: bad46eab-6390-4ddb-ae9e-03787a64d873
+
+	column Region
+		dataType: string
+		lineageTag: a1d77bce-4061-4246-892b-095edd19ace7
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Step
+		dataType: string
+		lineageTag: 195d6b74-0a47-4327-8cb2-ee2e2d1538eb
+		summarizeBy: none
+		sourceColumn: Step
+		sortByColumn: Custom
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column End
+		dataType: int64
+		formatString: 0
+		lineageTag: 4789c6b2-1d6f-4e0a-909d-4080f9175b60
+		summarizeBy: none
+		sourceColumn: End
+
+		annotation SummarizationSetBy = User
+
+	column Custom
+		dataType: string
+		lineageTag: 71fc9d6e-132b-41f7-92dc-96684f49955e
+		summarizeBy: none
+		sourceColumn: Custom
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Waterfalls = m
+		mode: import
+		source =
+				let
+				    Source = SharePoint.Files("https://avtinceur.sharepoint.com/sites/GlobalLegalSupportTeam/", [ApiVersion = 15]),
+				    #"Filtered Rows1" = Table.SelectRows(Source, each ([Extension] = ".xlsx") and ([Name] = "Source ND_WaterfallCharts.xlsx")),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows1",{"Content"}),
+				    #"Filtered Hidden Files1" = Table.SelectRows(#"Removed Other Columns", each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (3)", each #"Transform File (3)"([Content])),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Invoke Custom Function1", {"Transform File (3)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (3)", Table.ColumnNames(#"Transform File (3)"(#"Sample File (3)"))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"Region", type text}, {"Step", type text}, {"Base", Int64.Type}, {"Fall", Int64.Type}, {"Rise", Int64.Type}, {"End", Int64.Type}, {"Column7", type any}, {"Column8", type any}, {"Column9", type any}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type any}, {"Column14", type any}, {"Column15", type any}, {"Column16", type any}}),
+				    #"Removed Other Columns2" = Table.SelectColumns(#"Changed Type",{"End", "Rise", "Fall", "Base", "Step", "Region"}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Removed Other Columns2",{"Region", "Step", "End", "Rise", "Fall", "Base"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Reordered Columns",{"Rise", "Fall", "Base"}),
+				    #"Added Custom" = Table.AddColumn(#"Removed Columns", "Custom", each if Text.StartsWith([Step], "Ongoing contracts start") then 1
+				else if [Step] = "New requests" then 2
+				else if [Step] = "Executed agreements" then 3
+				else if [Step] = "Abandoned agreements" then 4
+				else if Text.StartsWith([Step], "Ongoing contracts end") then 5
+				else null),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Added Custom")
+				in
+				    #"Removed Errors"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

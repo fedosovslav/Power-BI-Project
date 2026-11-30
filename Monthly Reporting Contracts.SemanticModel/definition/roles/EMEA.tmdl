@@ -1,0 +1,7 @@
+role EMEA
+	modelPermission: read
+
+	tablePermission 'DATA from NetDocuments' = [Region] == "EMEA" && [Region] == "EMEA - SS"
+
+	annotation PBI_Id = a065899170e148e0bb41ae742b2feac2
+
